@@ -209,3 +209,7 @@ typedef enum
 } my_state_t;
 ```
 
+I imagine if you're not used to reading C,
+much less C macro expressions, then this change
+might seem like we took a perfectly
+

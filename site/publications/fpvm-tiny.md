@@ -6,7 +6,7 @@ title: "Enabling Floating Point Virtualization With Tiny Numbers"
 authors:
  - "Kevin Hayes"
  - "Peter Dinda"
-type: Paper
+type: HPDC 26'
 date: 2026-07
 doi: "10.1145/3806645.3807578"
 pdflink: "https://doi.org/10.1145/3806645.3807578"

@@ -8,6 +8,7 @@ module.exports = async function(config)
         extension: "tex",
     });
 
+    config.addPassthroughCopy("site/images");
     config.addPassthroughCopy("site/style");
     config.addPassthroughCopy("site/favicon.ico");
 

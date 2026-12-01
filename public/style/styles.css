@@ -22,8 +22,31 @@
     --light-color: var(--whiteish);
     --shadow-color: var(--navyish);
 
+    --background-color: var(--blackish);
+
     --base-font: Courier,monospace;
     --code-font: Consolas,Monaco,Lucida Console,monospace;
+
+    --base-font-weight: 700;
+    --heavy-font-weight: 900;
+
+    --text-width: 25pt;
+}
+
+@media (prefers-contrast: high) {
+  :root {
+    --whiteish:#DAD8D6;
+    --greyish:#202020;
+    --blackish:#050505;
+    --orangeish: var(--whiteish);
+    --brownish: var(--greyish);
+    --tealish: var(--whiteish);
+    --navyish: var(--greyish);
+    --darknavyish: var(--greyish);
+    --purpleish: var(--whiteish);
+    --darkpurpleish: var(--greyish);
+    --background-color: var(--blackish);
+  }
 }
 
 /* Try to detect mobile */
@@ -41,6 +64,19 @@
   }
 }
 
+img {
+    max-width: 100%;
+    max-height: 100%;
+}
+.headshot > div {
+    margin-left: auto;
+    margin-right: 0;
+}
+.headshot > img {
+    max-width: 30%;
+    max-height: 30%;
+}
+
 /* I do not like links being underlined by default */
 a {
     text-decoration: none;
@@ -48,12 +84,12 @@ a {
 
 html {
     font-family: var(--base-font);
-    font-weight: bold;
+    font-weight: var(--base-font-weight);
 
     font-size: var(--text-width);
     line-height: var(--text-height);
 
-    background-color: var(--dark-color);
+    background-color: var(--background-color);
     color: var(--light-color);
 }
 
@@ -103,6 +139,8 @@ p {
 {
     display: block;
 
+    filter: saturate(100%) contrast(90%);
+
     margin-right:  calc(var(--text-shadow-width)*2);
     margin-left:   calc(var(--text-shadow-width)*0);
     margin-top:    calc(var(--text-shadow-height)*0);
@@ -151,11 +189,11 @@ p {
  */
 .myauthor {
     font-style: oblique;
-    font-weight: bold;
+    font-weight: var(--heavy-font-weight);
 }
 .otherauthor {
     font-style: normal;
-    font-weight: bold;
+    font-weight: var(--base-font-weight);
 }
 
 /*
@@ -179,6 +217,15 @@ p {
 }
 
 /*
+ * Alt Links
+ */
+:is(article, article div) > a .paper {
+    --light-color: var(--navyish);
+    --dark-color: var(--tealish);
+    --shadow-color: var(--darknavyish);
+}
+
+/*
  * Highlighting/Quotes/Footnotes/Asides
  *
  * When I'm writing I tend to insert lots
@@ -193,7 +240,7 @@ p {
 }
 
 /*
- * Code Blocks
+ * Yellow Links
  */
 :is(article, article div) > pre {
     --light-color: var(--navyish);
